@@ -36,14 +36,14 @@ One session is 1/252 of a year, split into 13 half-hours. A click draws a standa
 
 log(S_new / S) = (r − ½ σ²) Δt + σ √Δt · Z
 
-with Δt = 1/(252 × 13) and the same σ that set the premium. At 16:00 the option pays its intrinsic value. Cash left is the unspent bankroll plus the number of units times that payoff. The next morning opens at today's close. There is no overnight move.
+with Δt = 1/(252 × 13) and the same σ that set the premium. At 16:00 the option pays its intrinsic value. Cash left is the unspent bankroll, grown at the risk-free rate over the session (a factor of e^(r/252)), plus the number of units times that payoff. The next morning opens at today's close. There is no overnight move.
 
 Because the option is bought at the volatility used to draw the path, the bet is fair before luck. Breakeven still sits beyond the strike by the premium, so a long option often expires worthless. Letting the winnings ride is how a week ends at zero or at a large multiple of the 10,000 starting cash.
 
 ## Tests
 Run `pytest`. Each test compares the code with a number checked independently:
 - `tests/test_pricing.py`: Black-Scholes prices match Hull's Chapter 15 example; put-call parity holds. Greeks match a finite-difference bump of the same formula. The Black-Scholes PDE residual is about zero. At zero time left the price is the intrinsic payoff. One session is 1/252 of a year.
-- `tests/test_game.py`: the same seed replays the same day; the first step matches the risk-neutral draw rebuilt from that seed; settled cash equals unspent bankroll plus units times intrinsic value; the next morning opens at the previous close.
+- `tests/test_game.py`: the same seed replays the same day; the first step matches the risk-neutral draw rebuilt from that seed; settled cash equals unspent bankroll plus units times intrinsic value; unspent cash earns e^(r/252) − 1 per session (hand calculation: 7,500 at 4% earns 1.1906), and nothing when the stake is 100% or r = 0; the next morning opens at the previous close.
 - `tests/test_pricing.py`, breakeven: the class Ch. 10 example (K = 405: call premium 17.65 gives 422.65; put premium 20 gives 385), and profit is zero at that spot.
 - `tests/test_pricing.py`, theta: theta times one half-hour matches the actual repricing over the next step within 3% at 09:30, but at the money with one step left the option loses about twice that figure. The app labels theta as a first-order rate for this reason.
 - `tests/test_game.py`, fair game: across 5,000 fixed seeds played through the engine, the discounted mean payoff of an all-in call or put equals the Black-Scholes premium within 4 standard errors, and an at-the-money call finishes in the money with frequency N(d2). Tolerance and limit: 4 standard errors (about ±7% of the premium), so these checks catch a wrong clock, volatility scaling or settlement, not a drift error smaller than that.
@@ -62,7 +62,7 @@ New to Streamlit? [`docs/streamlit.md`](docs/streamlit.md) explains how an app w
 reruns from top to bottom on every click), with caching, layout and deployment.
 
 ## Limitations
-The path is a scenario, not an observed price. Volatility is constant, so there is no smile and no jump. The player is long and unhedged, with no bid-ask and with fractional units. A half-hour is one thirteenth of a trading day, not 30 calendar minutes. The score is one seeded week of a fair game, not evidence of an edge. Fair here means risk-neutral: the path drifts at r, not at a real-world expected return. The unspent part of the bankroll earns no interest, a small inconsistency with r (about 0.016% of that cash per day at 4%). Theta on screen is an instantaneous rate scaled to one half-hour; near 16:00 the actual half-hour loss of an at-the-money option is larger (about twice at 15:30).
+The path is a scenario, not an observed price. Volatility is constant, so there is no smile and no jump. The player is long and unhedged, with no bid-ask and with fractional units. A half-hour is one thirteenth of a trading day, not 30 calendar minutes. The score is one seeded week of a fair game, not evidence of an edge. Fair here means risk-neutral: the path drifts at r, not at a real-world expected return. Theta on screen is an instantaneous rate scaled to one half-hour; near 16:00 the actual half-hour loss of an at-the-money option is larger (about twice at 15:30).
 
 ## AI use
 [Short summary. Details in `AI_LOG.md`.]

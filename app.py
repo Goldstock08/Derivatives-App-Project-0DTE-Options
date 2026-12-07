@@ -1196,7 +1196,7 @@ with st.expander("Method and numbers"):
     st.markdown(
         "using the same volatility that set the premium, and Δt = 1/(252 × 13). "
         "At 16:00 a call pays max(S − K, 0) and a put pays max(K − S, 0). "
-        "Cash left is the unspent bankroll plus units times that payoff. "
+        "Cash left is the unspent bankroll, grown at the risk-free rate for the session, plus units times that payoff. "
         "Vega on the chart is per volatility point. Theta is the instantaneous rate times one half-hour, "
         "a first-order estimate: at the money with 30 minutes left, the option actually loses "
         "about twice that figure, because all of its time value is gone by 16:00."

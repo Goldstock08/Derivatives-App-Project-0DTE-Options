@@ -31,6 +31,15 @@ def session_year_fraction(steps_left: int) -> float:
     return steps_left / (TRADING_DAYS_PER_YEAR * STEPS_PER_SESSION)
 
 
+def cash_growth(r: float, steps: int) -> float:
+    """Growth factor of cash held for `steps` half-hours at the continuously compounded rate r.
+
+    Units: r as an annual decimal (0.04, not 4). Returns e^(r * steps / (252 * 13)),
+    so a full session (13 steps) grows cash by e^(r / 252).
+    """
+    return exp(r * session_year_fraction(steps))
+
+
 def bs_d1_d2(S: float, K: float, r: float, sigma: float, T: float) -> tuple[float, float]:
     """Black-Scholes-Merton d1 and d2 (no dividends)."""
     if S <= 0 or K <= 0 or sigma <= 0 or T <= 0:

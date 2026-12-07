@@ -143,3 +143,24 @@ def test_call_finishes_in_the_money_with_probability_n_d2():
     share = (payoffs > 0).mean()
     se = sqrt(norm_cdf(d2) * (1 - norm_cdf(d2)) / len(payoffs))
     assert abs(share - norm_cdf(d2)) < 4 * se
+
+
+def test_unspent_cash_earns_the_risk_free_rate():
+    # Hand calculation: 25% of 10,000 is staked, so 7,500 sits in cash for one session.
+    # At r = 4% a session is 1/252 of a year: 7,500 * (e^(0.04/252) - 1)
+    # = 7,500 * 0.00015874 = 1.1906 of interest.
+    game = Game(100.0, 0.20, 0.04, seed=7)
+    _play_day(game, "call", 0.25)
+    result = game.history[-1]
+    assert result.interest == pytest.approx(1.1906, abs=1e-4)
+    assert game.bankroll == pytest.approx(7_500 + 1.1906 + result.units * result.payoff, abs=1e-4)
+
+
+def test_no_interest_when_everything_is_staked_or_rate_is_zero():
+    all_in = Game(100.0, 0.20, 0.04, seed=7)
+    _play_day(all_in, "call", 1.0)
+    assert all_in.history[-1].interest == pytest.approx(0.0, abs=1e-12)
+
+    zero_rate = Game(100.0, 0.20, 0.0, seed=7)
+    _play_day(zero_rate, "call", 0.25)
+    assert zero_rate.history[-1].interest == pytest.approx(0.0, abs=1e-12)

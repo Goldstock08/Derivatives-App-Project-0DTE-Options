@@ -3,7 +3,8 @@
 Each morning the player buys an at-the-money European call or put. Each step
 moves the clock forward half an hour and draws one risk-neutral return from
 the same volatility that priced the option. At 16:00 the option pays intrinsic
-value. Tuesday opens at Monday's close. There is no overnight gap.
+value. Cash not staked earns the risk-free rate over the session.
+Tuesday opens at Monday's close. There is no overnight gap.
 """
 from dataclasses import dataclass
 from math import exp, sqrt
@@ -13,6 +14,7 @@ import numpy as np
 from pricing import (
     STEPS_PER_SESSION,
     bs_greeks,
+    cash_growth,
     intrinsic,
     option_price,
     session_year_fraction,
@@ -61,6 +63,7 @@ class DayResult:
     day_start_bankroll: float
     cash_after: float
     profit: float
+    interest: float = 0.0
 
 
 class Game:
@@ -104,9 +107,10 @@ class Game:
         return DAY_NAMES[self.day_index]
 
     def equity(self) -> float:
-        """Marked cash: unspent bankroll plus the live option value."""
+        """Marked cash: unspent bankroll with interest so far, plus the live option value."""
         if self.phase == "playing" and self.path and self.units is not None and self.unspent is not None:
-            return self.unspent + self.units * self.path[-1].mark
+            cash = self.unspent * cash_growth(self.r, self.steps_taken)
+            return cash + self.units * self.path[-1].mark
         return self.bankroll
 
     def preview(self, right: str) -> dict[str, float]:
@@ -164,7 +168,10 @@ class Game:
         assert self.premium is not None and self.day_start_bankroll is not None
         assert self.open_spot is not None and self.stake is not None
         payoff = intrinsic(self.right, self.spot, self.strike)
-        cash = self.unspent + self.units * payoff
+        # Unspent cash earns the same risk-free rate r that prices the option and drifts the path.
+        grown = self.unspent * cash_growth(self.r, STEPS_PER_SESSION)
+        interest = grown - self.unspent
+        cash = grown + self.units * payoff
         if cash <= 1e-8:
             cash = 0.0
         self.history.append(
@@ -181,6 +188,7 @@ class Game:
                 day_start_bankroll=self.day_start_bankroll,
                 cash_after=cash,
                 profit=cash - self.day_start_bankroll,
+                interest=interest,
             )
         )
         self.bankroll = cash
