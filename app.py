@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from game import Game
+from game import Game, assumptions_differ
 from pricing import STEPS_PER_SESSION, breakeven, bs_greeks, session_year_fraction
 
 st.set_page_config(page_title="0DTE Week", page_icon="📈", layout="wide")
@@ -1077,6 +1077,17 @@ with st.sidebar:
             float(vol_pct) / 100,
             float(rate_pct) / 100,
             int(seed),
+        )
+    if assumptions_differ(
+        st.session_state.game,
+        float(monday_open),
+        float(vol_pct) / 100,
+        float(rate_pct) / 100,
+        int(seed),
+    ):
+        st.warning(
+            "These inputs are not in use yet. The week in play still uses the old ones. "
+            "Click Start a new week to apply them."
         )
 
 game = st.session_state.game

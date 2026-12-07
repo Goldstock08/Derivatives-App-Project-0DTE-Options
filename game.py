@@ -7,7 +7,7 @@ value. Cash not staked earns the risk-free rate over the session.
 Tuesday opens at Monday's close. There is no overnight gap.
 """
 from dataclasses import dataclass
-from math import exp, sqrt
+from math import exp, isclose, sqrt
 
 import numpy as np
 
@@ -31,6 +31,20 @@ def clock_label(steps_taken: int) -> str:
     minutes = 9 * 60 + 30 + steps_taken * 30
     hour, minute = divmod(minutes, 60)
     return f"{hour:02d}:{minute:02d}"
+
+
+def assumptions_differ(game: "Game", spot_open: float, sigma: float, r: float, seed: int) -> bool:
+    """True when sidebar inputs differ from the week in play.
+
+    Units: spot in points, sigma and r as annual decimals (0.20, not 20), seed an integer.
+    Small float noise from converting percent inputs (20 / 100) does not count as a change.
+    """
+    return not (
+        isclose(spot_open, game.monday_open, rel_tol=1e-9, abs_tol=1e-12)
+        and isclose(sigma, game.sigma, rel_tol=1e-9, abs_tol=1e-12)
+        and isclose(r, game.r, rel_tol=1e-9, abs_tol=1e-12)
+        and int(seed) == game.seed
+    )
 
 
 @dataclass

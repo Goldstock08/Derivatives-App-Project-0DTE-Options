@@ -164,3 +164,16 @@ def test_no_interest_when_everything_is_staked_or_rate_is_zero():
     zero_rate = Game(100.0, 0.20, 0.0, seed=7)
     _play_day(zero_rate, "call", 0.25)
     assert zero_rate.history[-1].interest == pytest.approx(0.0, abs=1e-12)
+
+
+def test_assumptions_differ_flags_only_real_changes():
+    # The sidebar shows percents and the game stores decimals, so 20 / 100 must match 0.20.
+    from game import assumptions_differ
+
+    game = Game(100.0, 0.20, 0.04, seed=1)
+    assert not assumptions_differ(game, 100.0, 20.0 / 100, 4.0 / 100, 1)
+    assert not assumptions_differ(game, 100.0, 0.1 + 0.1, 0.04, 1)  # 0.2 with float noise
+    assert assumptions_differ(game, 100.0, 0.25, 0.04, 1)
+    assert assumptions_differ(game, 100.0, 0.20, 0.05, 1)
+    assert assumptions_differ(game, 105.0, 0.20, 0.04, 1)
+    assert assumptions_differ(game, 100.0, 0.20, 0.04, 2)
