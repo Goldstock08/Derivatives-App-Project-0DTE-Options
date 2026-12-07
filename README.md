@@ -70,7 +70,7 @@ The path is a scenario, not an observed price. Volatility is constant, so there 
 ## Team contributions
 | Name | GitHub username | Main contributions |
 |---|---|---|
-| Curtis Roberts | curtrob32 | 0DTE presentation: research and slides on delta, gamma and theta and why they change near expiration |
+| Curtis Roberts | curtrob32 | Unspent cash now earns the risk-free rate over the session, closing the critic finding left open, with a hand-calculation test (7,500 at 4% earns 1.1906); a sidebar warning when inputs differ from the week in play, with a unit test; 0DTE presentation research on delta, gamma and theta |
 | Koby Goldstein | Goldstock08 | Test that at-the-money gamma, theta and vega scale with √(time left) through the session, plus the vega = S²σT·Γ identity; readability fixes on the paper sections and taller, uncrowded charts |
 | Tristan Jones | | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
 | Grant Hemingway | | Developed and executed main idea for app|
