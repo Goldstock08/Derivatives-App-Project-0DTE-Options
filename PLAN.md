@@ -13,7 +13,4 @@ A local Monday–Friday 0DTE game: half-hour clicks, a compounding bankroll, and
 - 2026-11-18: The 16:00 close plays once, in trading language: PAID or PAYDAY with coins, UNDERWATER with a sinking ship, WIPED OUT with an explosion. The term sheet is a sticky note under vega and theta. The page sits on one continuous reddish desk top, grain running across, with a darker rim. The room around it is dark. The top strip and the method bar are a sharp manila grain at its own pixel size. The contract page is college-ruled paper. The three charts each sit on their own drawn sheet of graph paper, and the axis lettering is bold. The desk top is a sharper crop of the same reddish surface. A close speaks one deep-voice joke, a bit quicker than the first take, and a different line each day of the week. A losing close that used to show a sinking ship now shows an explosion animation. The same close keeps the same joke. A finished week leaves a report on the desk. Photo licenses are in assets/desk/SOURCES.txt.
 
 ## Next steps
-1. The team adds names, runs the critic, and decides whether to deploy.
-
-## Open questions
-- Whether the group wants a coarser clock for the live demo.
+1. Group demo. The app is deployed at https://0dte-week.streamlit.app.
