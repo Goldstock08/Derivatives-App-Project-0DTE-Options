@@ -21,13 +21,9 @@ No market file. Every price is a model value from the assumptions in the sidebar
 
 | File in `data/` | Source | Date and time saved | Terms of use: can it be public? |
 |---|---|---|---|
-| none | Model inputs only. Nothing was downloaded. | | |
+| none | Model inputs only (sidebar assumptions). Nothing was downloaded. | n/a | Yes: no third-party or licensed data |
 
-- Save market data as dated files, for example `cboe_spx-options_2026-10-20.csv`, and show the date
-  on screen.
-- Licensed data (Bloomberg, FactSet, Risk.net, WRDS, ...) does not go into a public repository or
-  into AI tools. Keep it in `data/licensed/` (ignored by git) and run your code on it yourself.
-- Hypothetical inputs and stress scenarios are fine. Label them as such.
+All prices and paths are hypothetical model scenarios and are labeled as such on screen.
 
 ## Method
 Each morning's option is struck at that morning's spot and priced with the Black-Scholes-Merton formula for a European call or put on a non-dividend underlying (Hull, Chapter 15; the worked example is the price check in `tests/test_pricing.py`). Delta, gamma, vega, and theta are the partial derivatives of that price. Theta is the derivative as calendar time moves forward, so it equals minus the derivative with respect to time left.
@@ -46,6 +42,7 @@ Run `pytest`. Each test compares the code with a number checked independently:
 - `tests/test_game.py`: the same seed replays the same day; the first step matches the risk-neutral draw rebuilt from that seed; settled cash equals unspent bankroll plus units times intrinsic value; unspent cash earns e^(r/252) − 1 per session (hand calculation: 7,500 at 4% earns 1.1906), and nothing when the stake is 100% or r = 0; `assumptions_differ` flags sidebar inputs that differ from the week in play (so the app can warn that they are not applied yet) and ignores float noise from percent conversion; the next morning opens at the previous close.
 - `tests/test_pricing.py`, breakeven: the class Ch. 10 example (K = 405: call premium 17.65 gives 422.65; put premium 20 gives 385), and profit is zero at that spot.
 - `tests/test_pricing.py`, theta: theta times one half-hour matches the actual repricing over the next step within 3% at 09:30, but at the money with one step left the option loses about twice that figure. The app labels theta as a first-order rate for this reason.
+- `tests/test_pricing.py`, Greeks through the day: at the money, gamma and theta at 15:30 are √13 ≈ 3.61 times their 09:30 values and vega is 1/√13 of it (hand formulas from Hull, Ch. 19; theta checked at r = 0 because the r·K term does not scale with time); vega = S²σT·Γ holds at every step (identity). Tolerance 1%; a Greek scaled with T instead of √T fails.
 - `tests/test_game.py`, fair game: across 5,000 fixed seeds played through the engine, the discounted mean payoff of an all-in call or put equals the Black-Scholes premium within 4 standard errors, and an at-the-money call finishes in the money with frequency N(d2). Tolerance and limit: 4 standard errors (about ±7% of the premium), so these checks catch a wrong clock, volatility scaling or settlement, not a drift error smaller than that.
 
 The agent skill in `.agents/skills/check-the-numbers/` tells coding agents how to add checks like these.
@@ -72,8 +69,8 @@ The path is a scenario, not an observed price. Volatility is constant, so there 
 |---|---|---|
 | Curtis Roberts | curtrob32 | Unspent cash now earns the risk-free rate over the session, closing the critic finding left open, with a hand-calculation test (7,500 at 4% earns 1.1906); a sidebar warning when inputs differ from the week in play, with a unit test; 0DTE presentation research on delta, gamma and theta |
 | Koby Goldstein | Goldstock08 | Test that at-the-money gamma, theta and vega scale with √(time left) through the session, plus the vega = S²σT·Γ identity; readability fixes on the paper sections and taller, uncrowded charts |
-| Tristan Jones | | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
-| Grant Hemingway | | Developed and executed main idea for app|
+| Tristan Jones | aguywithabackhoe | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
+| Grant Hemingway | Treemonkey1234 | Built the original app: game engine, the desk layout and charts, and the 16:00 close animations and voice lines |
 
 ---
 
@@ -98,17 +95,3 @@ own GitHub account (criterion 7).
 
 To read a `.md` file with its formatting: on github.com, click it. In a Codespace, right-click it
 and choose **Open Preview** (Ctrl+Shift+V).
-
-## Working with agents
-Set up the agent you want with [`docs/agent-setup.md`](docs/agent-setup.md): GitHub Copilot (free
-for students), Antigravity CLI, Codex or Claude Code. All of them read `AGENTS.md`. Use each tool's
-built-in plan mode to plan a step. Two review helpers live in `.github/agents/`:
-- `critic`: adversarial review in a new session; cannot edit files; findings go in `AI_LOG.md`
-- `examiner`: asks practice questions for the group demo and scores them against `RUBRIC.md`
-
-In Copilot, pick them from the agent menu. In other tools, start a new session and ask the agent
-to read the file and follow it (`docs/agent-setup.md` has the prompt).
-
-## Working as a team
-See [`docs/git-and-teamwork.md`](docs/git-and-teamwork.md): pull before you start, one owner per
-file, push when a piece of work is done, and what to do when git reports a merge conflict.
