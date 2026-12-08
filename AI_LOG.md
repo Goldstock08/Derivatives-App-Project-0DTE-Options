@@ -54,7 +54,13 @@ Practice round 2, same five questions, asked again after feedback (Curtis Robert
 4. What happens if volatility changes from 20% to 40%? Answer: nothing changes mid-week and a warning says the new inputs are not in use yet; after a new week starts, the option price moves in the same direction. Feedback: correct timing; add that the premium roughly doubles, 0.51 to 1.01, because an at-the-money premium is close to proportional to volatility.
 5. Name one limitation and one team decision. Answer: constant volatility through the week and no bid-ask spread. The team decision was not answered; explained afterward (the strike is each morning's open so every bet starts at the money; the path uses the same volatility as the price so the game is fair).
 
-The other three members have not answered yet; the team plans a group practice before the demo and will add it here.
+Practice round 3 (2026-12-08; all four members answered):
+
+Koby: Described the daily 0DTE strategy and near-expiry Greeks. Follow-up: said the options are Black–Scholes priced, and most weeks end at zero while a few make a lot.
+Koby: Identified Black–Scholes, spot and strike of 100, annual volatility 0.20, annual rate 0.04, time of 1/252 year split into 13 half-hours, and a premium of about $0.51.
+Curtis: Cited Hull Chapter 15 prices, a gamma-scaling test, and a 5,000-day fair-game test. Follow-up: explained discounting because the premium is paid at 09:30 and payoff received at 16:00.
+Grant: Explained volatility is fixed midweek. Follow-up: described the sidebar warning, that changed inputs take effect with a new week, and that doubling volatility roughly doubles the premium.
+Tristan: Identified the missing bid–ask spread. Explained that using the same volatility for pricing and the path supports the fair-game setup and same-seed replay; noted real volatility is not constant.
 
 | Criterion | Level | Maximum | Awarded | Evidence and next step |
 |---|---|---|---|---|
@@ -63,9 +69,9 @@ The other three members have not answered yet; the team plans a group practice b
 | 3. Working app | not assessed | 10 | not assessed | No deployed link to inspect; run instructions and requirements are present. Next: deploy on Streamlit Community Cloud, put the link in README, keep screenshots as a backup. |
 | 4. Data and privacy | 4 | 10 | 10 | No market data; every number is labeled a model value; photo licenses in assets/desk/SOURCES.txt. Next: none beyond keeping the labels on screen. |
 | 5. Agent supervision | 3 | 10 | 8.5 | AI use rows, a critic review with fixes and one justified non-fix (since closed), this examiner run. Gaps: README "AI use" is a placeholder; one AI-log row is missing its first columns; the repo's own critic agent has not been run. Next: fill README AI use and run the critic before the demo. |
-| 6. Group presentation and demo (practice) | not assessed | 15 | not assessed | Practice only, one member answered. Round 2 was much stronger than round 1; why T is in years and the team's design decisions still needed help. Next: every member rehearses the five questions above; use the demo script. |
+| 6. Group presentation and demo (practice) | 3 | 15 | 12.75 | All four members answered questions on the financial purpose, calculation, checks, changed inputs, limitations, and design decisions. Some points needed prompting, including the distinction between discounted expected payoff and realized bankroll. Next: rehearse that distinction and demonstrate a check and changed-input case. |
 
-Assessed subtotal: 68.5 of 70 available points (criteria 1, 2, 4, 5). No complete total, because criteria 3 and 6 are not assessed.
+Assessed subtotal: 81.25 of 85 available points (criteria 1, 2, 4, 5, and 6). No complete total, because criterion 3 is not assessed.
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
