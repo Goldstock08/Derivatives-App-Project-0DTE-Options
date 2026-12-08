@@ -64,13 +64,8 @@ We used AI coding assistants (GitHub Copilot and Claude) to explain the starter 
 |---|---|---|
 | Curtis Roberts | curtrob32 | Unspent cash now earns the risk-free rate over the session, closing the critic finding left open, with a hand-calculation test (7,500 at 4% earns 1.1906); a sidebar warning when inputs differ from the week in play, with a unit test; pre-demo critic run with its four findings fixed and two new tests; backup screenshots; 0DTE presentation research on delta, gamma and theta |
 | Koby Goldstein | Goldstock08 | Test that at-the-money gamma, theta and vega scale with √(time left) through the session, plus the vega = S²σT·Γ identity; readability fixes on the paper sections and taller, uncrowded charts |
-<<<<<<< HEAD
 | Tristan Jones | aguywithabackhoe | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
 | Grant Hemingway | Treemonkey1234 | Built the original app: game engine, the desk layout and charts, and the 16:00 close animations and voice lines |
-=======
-| Tristan Jones | | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
-| Grant Hemingway | Treemonkey1234 | Developed and executed main idea for app|
->>>>>>> cb50cca43ad9deb74cd01886d7ec7f08cd7d4c30
 
 ---
 
