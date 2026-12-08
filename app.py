@@ -107,6 +107,16 @@ _DESK_CSS = """
     [data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover {
       background: #24498f !important;
     }
+    [data-testid="stSidebar"] [data-testid="stAlert"] > div,
+    [data-testid="stSidebar"] [data-testid="stAlertContainer"] {
+      background: #fff1b8 !important;
+      border: 2px solid #b8860b !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stAlert"] p {
+      color: #4a3300 !important;
+      font-weight: 700;
+      text-shadow: none;
+    }
     [data-testid="stSidebar"] input {
       background: rgba(255, 252, 245, 0.82);
       color: #1a3a78;
@@ -542,7 +552,7 @@ def term_sheet() -> str:
         ("Breakeven", "spot where the payoff equals the premium"),
         ("Mark", "model value now. At 16:00 it is the payoff"),
         ("Units", "how many options the stake buys"),
-        ("P&amp;L", "change in value since the open, all units"),
+        ("Option P&amp;L", "change in option value since the open, all units (day profit adds interest)"),
         ("Delta", "price change if the stock moves by 1"),
         ("Gamma", "how fast delta changes"),
         ("Vega", "price change for one volatility point"),
@@ -919,7 +929,7 @@ def status_line(game: Game) -> str:
     if game.phase == "settled":
         return (
             f"{game.day_name} {game.right} settled  ·  close {last.spot:,.2f}  ·  "
-            f"profit {game.history[-1].profit:+,.2f}"
+            f"profit {game.history[-1].profit:+,.2f} (incl. interest {game.history[-1].interest:+,.2f})"
         )
     if game.phase == "week_over":
         return f"Week over  ·  close {last.spot:,.2f}  ·  bankroll {money(game.bankroll)}"
@@ -930,7 +940,7 @@ def status_line(game: Game) -> str:
 
 
 def painted(label: str, text: str) -> str:
-    if label != "P&L" or text in ("0.00", "expired"):
+    if label != "Option P&L" or text in ("0.00", "expired"):
         return f"**{text}**"
     tone = "down" if text.startswith("-") else "up"
     return f'<span class="{tone}">{text}</span>'
@@ -954,7 +964,7 @@ def quote_numbers(right: str, quote: dict[str, float], stake_fraction: float, ba
             ("Premium", f"{quote['premium']:,.4f}"),
             ("Breakeven", f"{line:,.2f}"),
             ("Units", f"{units:,.1f}"),
-            ("P&L", "0.00"),
+            ("Option P&L", "0.00"),
             ("Delta", f"{quote['delta']:,.3f}"),
             ("Gamma", f"{quote['gamma']:,.4f}"),
             ("Vega", f"{quote['vega'] / 100:,.4f}"),
@@ -981,7 +991,7 @@ def position_numbers(game: Game) -> None:
             ("Premium", f"{game.premium:,.4f}"),
             ("Breakeven", f"{line:,.2f}"),
             ("Mark", f"{last.mark:,.4f}"),
-            ("P&L", f"{last.pnl:,.2f}"),
+            ("Option P&L", f"{last.pnl:,.2f}"),
             *greek_pairs,
         ]
     )
@@ -1002,7 +1012,8 @@ def show_week_report(game: Game) -> None:
         lines.append(
             f'<div class="dayline"><b>{day.day_name}</b> {day.right}. '
             f"Stake {money(day.stake)}. Close {day.close_spot:,.2f}. "
-            f'<span class="{tone}">{day.profit:+,.2f}</span></div>'
+            f'<span class="{tone}">{day.profit:+,.2f}</span> '
+            f"(interest {day.interest:+,.2f})</div>"
         )
     multiple = game.bankroll / game.starting_bankroll
     if game.bankroll <= 0:
@@ -1085,8 +1096,10 @@ with st.sidebar:
         float(rate_pct) / 100,
         int(seed),
     ):
+        g = st.session_state.game
         st.warning(
-            "These inputs are not in use yet. The week in play still uses the old ones. "
+            "These inputs are not in use yet. The week in play still uses the old ones: "
+            f"open {g.monday_open:,.2f}, volatility {g.sigma:.0%}, rate {g.r:.1%}, seed {g.seed}. "
             "Click Start a new week to apply them."
         )
 
