@@ -1,3 +1,5 @@
 explosion.gif
   A short fireball used when a close loses money. CC0. OpenGameArt, "Explosion GIF", by scl.
   https://opengameart.org/content/explosion-gif
+*.wav
+  The 18 voice lines played at the 16:00 close. Lines written by the team (Grant Hemingway); audio made with a standard text-to-speech voice generator. No recordings of real people.
