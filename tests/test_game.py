@@ -156,6 +156,26 @@ def test_unspent_cash_earns_the_risk_free_rate():
     assert game.bankroll == pytest.approx(7_500 + 1.1906 + result.units * result.payoff, abs=1e-4)
 
 
+def test_header_bankroll_accrues_interest_step_by_step():
+    # Hand calculation: after 6 of 13 half-hours, 7,500 of unspent cash has earned
+    # 7,500 * (e^(0.04 * 6/3276) - 1) = 0.5495, where 3276 = 252 days * 13 steps.
+    game = Game(100.0, 0.20, 0.04, seed=7)
+    game.start_day("call", 0.25)
+    assert game.equity() == pytest.approx(10_000.0, abs=1e-9)
+    for _ in range(6):
+        game.advance()
+    option_value = game.units * game.path[-1].mark
+    assert game.equity() - option_value == pytest.approx(7_500 + 0.5495, abs=1e-4)
+
+
+def test_day_profit_is_option_pnl_plus_interest():
+    # Identity: the status line's day profit = the Option P&L tile at 16:00 + interest.
+    game = Game(100.0, 0.20, 0.04, seed=7)
+    _play_day(game, "call", 0.25)
+    result = game.history[-1]
+    assert result.profit == pytest.approx(game.path[-1].pnl + result.interest, abs=1e-9)
+
+
 def test_no_interest_when_everything_is_staked_or_rate_is_zero():
     all_in = Game(100.0, 0.20, 0.04, seed=7)
     _play_day(all_in, "call", 1.0)

@@ -4,11 +4,6 @@ MSF 8615 Derivatives, Villanova University · Team: Curtis Roberts, Koby Goldste
 
 **Live app:** [Streamlit link, once deployed]
 
-> **Using this template.** On this page, click **Use this template → Create a new repository**
-> (one per team), then invite your teammates. Work in that new repository, not here: a Codespace
-> opened on the template itself saves your commits as a fork of the template, which is public.
-> Then replace every [bracketed] placeholder below and delete this note.
-
 ## The question
 If you buy a fairly priced at-the-money 0DTE call or put each morning and bet the cash again through Friday, what happens to the bankroll, and how do the Greeks change as the clock runs out?
 
@@ -43,8 +38,8 @@ Because the option is bought at the volatility used to draw the path, the bet is
 ## Tests
 Run `pytest`. Each test compares the code with a number checked independently:
 - `tests/test_pricing.py`: Black-Scholes prices match Hull's Chapter 15 example; put-call parity holds. Greeks match a finite-difference bump of the same formula. The Black-Scholes PDE residual is about zero. At zero time left the price is the intrinsic payoff. One session is 1/252 of a year.
-- `tests/test_game.py`: the same seed replays the same day; the first step matches the risk-neutral draw rebuilt from that seed; settled cash equals unspent bankroll plus units times intrinsic value; unspent cash earns e^(r/252) − 1 per session (hand calculation: 7,500 at 4% earns 1.1906), and nothing when the stake is 100% or r = 0; `assumptions_differ` flags sidebar inputs that differ from the week in play (so the app can warn that they are not applied yet) and ignores float noise from percent conversion; the next morning opens at the previous close.
-- `tests/test_pricing.py`, breakeven: the class Ch. 10 example (K = 405: call premium 17.65 gives 422.65; put premium 20 gives 385), and profit is zero at that spot.
+- `tests/test_game.py`: the same seed replays the same day; the first step matches the risk-neutral draw rebuilt from that seed; settled cash equals unspent bankroll plus units times intrinsic value; unspent cash earns e^(r/252) − 1 per session (hand calculation: 7,500 at 4% earns 1.1906), and nothing when the stake is 100% or r = 0; the header bankroll accrues that interest step by step (hand calculation: 7,500 earns 0.5495 after 6 of 13 half-hours); day profit equals the Option P&L at 16:00 plus interest (identity); `assumptions_differ` flags sidebar inputs that differ from the week in play (so the app can warn that they are not applied yet) and ignores float noise from percent conversion; the next morning opens at the previous close.
+- `tests/test_pricing.py`, breakeven: the class Ch. 10 example (K = 405: call premium 17.65 gives 422.65; put premium 20 gives 385), and the option's P&L is zero at that spot (the day's profit there is the interest on unspent cash).
 - `tests/test_pricing.py`, theta: theta times one half-hour matches the actual repricing over the next step within 3% at 09:30, but at the money with one step left the option loses about twice that figure. The app labels theta as a first-order rate for this reason.
 - `tests/test_game.py`, fair game: across 5,000 fixed seeds played through the engine, the discounted mean payoff of an all-in call or put equals the Black-Scholes premium within 4 standard errors, and an at-the-money call finishes in the money with frequency N(d2). Tolerance and limit: 4 standard errors (about ±7% of the premium), so these checks catch a wrong clock, volatility scaling or settlement, not a drift error smaller than that.
 
@@ -65,15 +60,15 @@ reruns from top to bottom on every click), with caching, layout and deployment.
 The path is a scenario, not an observed price. Volatility is constant, so there is no smile and no jump. The player is long and unhedged, with no bid-ask and with fractional units. A half-hour is one thirteenth of a trading day, not 30 calendar minutes. The score is one seeded week of a fair game, not evidence of an edge. Fair here means risk-neutral: the path drifts at r, not at a real-world expected return. Theta on screen is an instantaneous rate scaled to one half-hour; near 16:00 the actual half-hour loss of an at-the-money option is larger (about twice at 15:30).
 
 ## AI use
-[Short summary. Details in `AI_LOG.md`.]
+We used AI coding assistants (GitHub Copilot and Claude) to explain the starter code, review the app for wrong or untested numbers, and draft fixes and tests. We kept a change only after checking it against an independent number: Hull's Chapter 15 example, a hand calculation, an identity, or a Monte Carlo test. For most new tests we also broke the code on purpose and confirmed the test failed. A separate critic agent reviewed the code on 2026-12-01 and 2026-12-07, and we practiced the demo questions with the examiner agent. Every use, each critic finding and what we did about it, and the examiner report are logged in [`AI_LOG.md`](AI_LOG.md). We are responsible for every number in the app and can explain each one.
 
 ## Team contributions
 | Name | GitHub username | Main contributions |
 |---|---|---|
-| Curtis Roberts | curtrob32 | Unspent cash now earns the risk-free rate over the session, closing the critic finding left open, with a hand-calculation test (7,500 at 4% earns 1.1906); a sidebar warning when inputs differ from the week in play, with a unit test; 0DTE presentation research on delta, gamma and theta |
+| Curtis Roberts | curtrob32 | Unspent cash now earns the risk-free rate over the session, closing the critic finding left open, with a hand-calculation test (7,500 at 4% earns 1.1906); a sidebar warning when inputs differ from the week in play, with a unit test; pre-demo critic run with its four findings fixed and two new tests; backup screenshots; 0DTE presentation research on delta, gamma and theta |
 | Koby Goldstein | Goldstock08 | Test that at-the-money gamma, theta and vega scale with √(time left) through the session, plus the vega = S²σT·Γ identity; readability fixes on the paper sections and taller, uncrowded charts |
 | Tristan Jones | | Review fixes: breakeven moved to `pricing.py` with a class-example test; fair-game and N(d2) Monte Carlo tests; theta labeling; input bounds |
-| Grant Hemingway | | Developed and executed main idea for app|
+| Grant Hemingway | Treemonkey1234 | Developed and executed main idea for app|
 
 ---
 
