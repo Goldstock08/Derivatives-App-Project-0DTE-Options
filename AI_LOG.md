@@ -36,22 +36,38 @@ This review was run in Claude (Cowork), not the repo's `critic` agent. Run the c
 Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
 do not determine grades.
 
-- Date and commit reviewed:
-- Team members (3-5), GitHub usernames, and own-commit links:
-- Evidence inspected and evidence it could not see:
+- Date and commit reviewed: 2026-12-07, main at `efe78c4`. Run with Claude (Anthropic, claude-opus-5-5) following `.github/agents/examiner.agent.md`; Curtis Roberts answered; the rest of the team is to practise before the demo. Read-only review: the examiner did not run the tests or open a deployed app.
+- Team members (3-5), GitHub usernames, and own-commit links: see the criterion 7 table below.
+- Evidence inspected: RUBRIC.md, README.md, AGENTS.md, AI_LOG.md, game.py, pricing.py, app.py, tests/, commit history. Could not see: a deployed Streamlit app (README link is still a placeholder), the live demo, test output from the team's own run.
+
+Practice round 1 (Curtis Roberts answered; needed hints on questions 2, 3 and 5): the answers named the topic but missed the bankroll half of the question, gave time in minutes instead of years, gave no specific independent check until prompted, said a volatility change reprices immediately, and gave only a general limitation. Feedback was given after each attempt.
+
+Practice round 2, same five questions, asked again after feedback (Curtis Roberts answered; answers to 1 and 2 closely follow wording given in round 1 feedback):
+
+1. What financial question does the app answer, and why does it matter? Answer: what happens to a bankroll if you buy a fairly priced same-day option every morning and let it ride all week; near the close delta turns into a switch and theta accelerates, so a fair bet still usually expires worthless. Feedback: accurate; the reason a fair bet usually expires worthless is that breakeven sits beyond the strike by the premium, not delta and theta.
+2. What formula gives the 0.51 premium at 9:30, with what inputs and units? Answer: Black-Scholes with spot 100, strike 100 (the morning open), volatility 0.20 and rate 0.04 as annual decimals, and T = 1/252 of a year split into 13 half-hour steps. Feedback: complete. Follow-up on why T must be in years was not answered; explained afterward (volatility and the rate are annual, so T enters as σ²T, rT and σ√T in years).
+3. How do you know the premium and the game are right? Answer: the code reproduces a textbook example from Chapter 15, and the interest is checked against a hand calculation. Feedback: correct; name the source (Hull) and the number (7,500 at 4% for one day earns 1.19).
+4. What happens if volatility changes from 20% to 40%? Answer: nothing changes mid-week and a warning says the new inputs are not in use yet; after a new week starts, the option price moves in the same direction. Feedback: correct timing; add that the premium roughly doubles, 0.51 to 1.01, because an at-the-money premium is close to proportional to volatility.
+5. Name one limitation and one team decision. Answer: constant volatility through the week and no bid-ask spread. The team decision was not answered; explained afterward (the strike is each morning's open so every bet starts at the money; the path uses the same volatility as the price so the game is fair).
+
+The other three members have not answered yet; the team plans a group practice before the demo and will add it here.
 
 | Criterion | Level | Maximum | Awarded | Evidence and next step |
 |---|---|---|---|---|
-| 1. Finance | | 25 | | |
-| 2. Verification | | 25 | | |
-| 3. Working app | | 10 | | |
-| 4. Data and privacy | | 10 | | |
-| 5. Agent supervision | | 10 | | |
-| 6. Group presentation and demo (practice) | | 15 | | |
+| 1. Finance | 4 | 25 | 25 | Bounded question, Black-Scholes fits a European same-day option, units and conventions stated, scenario labels and limitations in README. Next: state the question the same way in the demo as in the README. |
+| 2. Verification | 4 | 25 | 25 | Tests against Hull Ch. 15, finite differences, put-call parity, class breakeven example, hand-calculated interest, fair-game and N(d2) Monte Carlo with 4-SE tolerance; planted-bug checks logged. Next: bring the pytest output (25 passed) to the demo. |
+| 3. Working app | not assessed | 10 | not assessed | No deployed link to inspect; run instructions and requirements are present. Next: deploy on Streamlit Community Cloud, put the link in README, keep screenshots as a backup. |
+| 4. Data and privacy | 4 | 10 | 10 | No market data; every number is labeled a model value; photo licenses in assets/desk/SOURCES.txt. Next: none beyond keeping the labels on screen. |
+| 5. Agent supervision | 3 | 10 | 8.5 | AI use rows, a critic review with fixes and one justified non-fix (since closed), this examiner run. Gaps: README "AI use" is a placeholder; one AI-log row is missing its first columns; the repo's own critic agent has not been run. Next: fill README AI use and run the critic before the demo. |
+| 6. Group presentation and demo (practice) | not assessed | 15 | not assessed | Practice only, one member answered. Round 2 was much stronger than round 1; why T is in years and the team's design decisions still needed help. Next: every member rehearses the five questions above; use the demo script. |
+
+Assessed subtotal: 68.5 of 70 available points (criteria 1, 2, 4, 5). No complete total, because criteria 3 and 6 are not assessed.
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
-| | | | |
+| Curtis Roberts | curtrob32 | [7147721](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/714772148fde4688e9fef81174db7db77149d994) | 5 |
+| Koby Goldstein | Goldstock08 | [ab82055](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/ab8205533a650ac06f8dcdf2c906f1e344da8000) | 5 |
+| Grant Hemingway | Treemonkey1234 | [59de7d9](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/59de7d9f06b6db0a6c08ea6a68aa7846723a4e63) (merge of PR #1); the content commit 3ad9858 is not linked to an account | 5 if the instructor accepts the merge commit; a direct commit from Treemonkey1234 removes the doubt |
+| Tristan Jones | not confirmed | [ad077fb](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/ad077fbe3039da006ac419f698bfda16c810c835) is linked to account bertolikimberly with a placeholder email | not assessed: confirm the account is his, or make a commit from his own account |
 
-Use the level conversion in `RUBRIC.md`. Mark evidence the examiner could not see "not assessed",
-and report a complete total only when every criterion is assessed.
+These are practice estimates; the instructor determines grades. This review does not prove numerical correctness, privacy compliance, or that every student understands the whole app.
