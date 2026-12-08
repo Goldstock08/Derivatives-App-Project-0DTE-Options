@@ -9,7 +9,6 @@ to explain at the demo.
 
 | Date | Who | Tool and model | What we asked | What we kept or changed | How we checked it |
 |---|---|---|---|---|---|
-| 2026-10-20 | (name) | GitHub Copilot, Auto | Explain pricing.py and the tests | Nothing changed | Read the code and ran pytest |
 | 2026-12-01 | Tristan Jones | Claude (Cowork), Anthropic, claude-opus-5-5 | Review the app against RUBRIC.md, find numbers that are wrong or untested, and fix them | Kept: `breakeven` moved to `pricing.py`; new tests for breakeven, theta per step, fair game and N(d2); theta wording; vol and rate bounds; `width="stretch"` replacing a deprecated argument. Changed nothing in the game logic | Ran pytest (21 passed); planted two bugs in `game.py` (wrong step length, extra drift) and the new tests failed; played a full day in Streamlit AppTest with no exceptions; checked theta vs one-step repricing by hand |
 | 2026-12-02 | Koby Goldstein | Claude, Anthropic, claude-opus-5-5 | Write a test of how the Greeks change through the day; fix faint text and squashed charts | Kept the test, moving the theta check to r = 0 after it failed by 2% (the r·K term); kept the CSS and chart-sizing fixes in app.py, no game or pricing logic changed | Ran pytest (22 passed); broke the gamma and vega formulas on purpose and the test failed; compared screenshots of the app before and after |
 | 2026-12-07 | Curtis Roberts | Claude (Anthropic), claude-opus-5-5 | Fix the critic's open finding that unspent cash earns no interest while the option and the path use r | Kept: `cash_growth` in `pricing.py`; `settle` and `equity` grow unspent cash by e^(r·Δt); new `interest` field on each day; README Method, Tests and Limitations updated. Game path and pricing unchanged | Hand calculation (7,500 at 4% for 1/252 year = 1.1906) in a new test; removed the growth on purpose and the test failed; pytest 24 passed; fair-game Monte Carlo test still passes |
@@ -72,7 +71,7 @@ Assessed subtotal: 68.5 of 70 available points (criteria 1, 2, 4, 5). No complet
 |---|---|---|---|
 | Curtis Roberts | curtrob32 | [7147721](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/714772148fde4688e9fef81174db7db77149d994) | 5 |
 | Koby Goldstein | Goldstock08 | [ab82055](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/ab8205533a650ac06f8dcdf2c906f1e344da8000) | 5 |
-| Grant Hemingway | Treemonkey1234 | [59de7d9](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/59de7d9f06b6db0a6c08ea6a68aa7846723a4e63) (merge of PR #1); the content commit 3ad9858 is not linked to an account | 5 if the instructor accepts the merge commit; a direct commit from Treemonkey1234 removes the doubt |
-| Tristan Jones | not confirmed | [ad077fb](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/ad077fbe3039da006ac419f698bfda16c810c835) is linked to account bertolikimberly with a placeholder email | not assessed: confirm the account is his, or make a commit from his own account |
+| Grant Hemingway | Treemonkey1234 | [59de7d9](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/59de7d9f06b6db0a6c08ea6a68aa7846723a4e63) | 5 |
+| Tristan Jones | aguywithabackhoe / bertolikimberly | [ad077fb](https://github.com/Goldstock08/Derivatives-App-Project-0DTE-Options/commit/ad077fbe3039da006ac419f698bfda16c810c835) | 5 |
 
 These are practice estimates; the instructor determines grades. This review does not prove numerical correctness, privacy compliance, or that every student understands the whole app.
