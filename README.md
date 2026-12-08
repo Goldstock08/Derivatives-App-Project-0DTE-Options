@@ -2,7 +2,7 @@
 
 MSF 8615 Derivatives, Villanova University · Team: Curtis Roberts, Koby Goldstein, Tristan Jones, Grant Hemingway
 
-**Live app:** [Streamlit link, once deployed]
+**Live app:** https://0dte-week.streamlit.app/
 
 ## The question
 If you buy a fairly priced at-the-money 0DTE call or put each morning and bet the cash again through Friday, what happens to the bankroll, and how do the Greeks change as the clock runs out?
